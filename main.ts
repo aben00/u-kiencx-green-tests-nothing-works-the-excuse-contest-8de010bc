@@ -9,6 +9,7 @@ const ENTRY =
   "All tests pass — I only run them against the build from before I touched it, and that build actually worked.";
 
 // Gate self-check: 1-140 chars, non-blank, exactly one line.
+// Kept as its own function so the gate reads as one rule, not inline noise.
 function checkGate(text) {
   if (text.length < 1 || text.length > 140) {
     throw new Error(`entry is ${text.length} chars, must be 1-140`);
@@ -19,6 +20,7 @@ function checkGate(text) {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
   }
+  return true;
 }
 checkGate(ENTRY);
 
